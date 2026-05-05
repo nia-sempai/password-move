@@ -1,0 +1,322 @@
+/* === Reset & base === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #00ff41;
+  --green-dark: #003b00;
+  --green-dim: #00cc33;
+  --bg: #0a0a0a;
+  --bg-panel: rgba(0, 10, 0, 0.85);
+  --border: rgba(0, 255, 65, 0.2);
+  --border-hover: rgba(0, 255, 65, 0.5);
+  --text: #c0c0c0;
+  --text-bright: #e0e0e0;
+  --red: #ff3344;
+  --red-dim: #cc2233;
+  --font: 'Courier New', 'Consolas', 'Monaco', monospace;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* === Matrix canvas === */
+#matrix {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* === Container === */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px 16px 60px;
+}
+
+/* === Header / Logo === */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.logo span {
+  display: inline-block;
+  text-shadow: 0 0 10px var(--green), 0 0 30px var(--green-dark);
+  color: var(--green);
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--green-dim);
+  opacity: 0.7;
+}
+
+/* === Panels === */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.panel-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--green);
+  padding: 10px 14px 6px;
+  opacity: 0.6;
+}
+
+.panel-body {
+  padding: 10px 14px 16px;
+}
+
+/* === Status === */
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+.status-dot.connected { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.status-dot.bootloader { background: #ffaa00; box-shadow: 0 0 6px #ffaa00; animation: pulse 1s infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* === Buttons === */
+.btn-row { display: flex; flex-direction: column; gap: 6px; }
+
+.btn {
+  font-family: var(--font);
+  font-size: 13px;
+  padding: 8px 16px;
+  border: 1px solid var(--green);
+  background: rgba(0, 255, 65, 0.08);
+  color: var(--green);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.btn:hover:not(:disabled) {
+  background: rgba(0, 255, 65, 0.18);
+  border-color: var(--border-hover);
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.15);
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: rgba(0, 255, 65, 0.15);
+  font-weight: 700;
+}
+.btn-large {
+  width: 100%;
+  padding: 14px;
+  font-size: 15px;
+}
+.btn-small {
+  font-size: 11px;
+  padding: 5px 10px;
+  letter-spacing: 0;
+}
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  padding: 5px 8px;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(0, 255, 65, 0.08);
+  box-shadow: none;
+}
+
+.hint {
+  font-size: 11px;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* === Config rows === */
+.config-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+}
+.config-row input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: transparent;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+}
+.config-row input[type="checkbox"]:checked {
+  background: rgba(0, 255, 65, 0.2);
+  border-color: var(--green);
+}
+.config-row input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px; top: 2px;
+  width: 5px; height: 9px;
+  border: solid var(--green);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* === Password section === */
+.password-section {
+  margin: 4px 0 8px 28px;
+  animation: slideDown 0.25s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.password-input-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+#cfg-password {
+  flex: 1;
+  font-family: var(--font);
+  font-size: 14px;
+  padding: 7px 10px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--green);
+  outline: none;
+  transition: border-color 0.2s;
+}
+#cfg-password:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.2);
+}
+#cfg-password::placeholder {
+  color: rgba(0, 255, 65, 0.25);
+}
+
+#password-strength {
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+/* === Progress === */
+.progress-container {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background: rgba(0, 255, 65, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+  border-radius: 3px;
+  transition: width 0.15s ease;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: var(--green);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* === Log === */
+.log {
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.log-entry {
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(0,255,65,0.04);
+}
+
+.log-info  { color: #888; }
+.log-ok    { color: var(--green-dim); }
+.log-warn  { color: #ffaa00; }
+.log-error { color: var(--red); }
+.log-data  { color: #66aaff; }
+
+/* === Footer === */
+.footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 10px;
+  color: #444;
+  opacity: 0.6;
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,255,65,0.2); border-radius: 2px; }
+
+/* === Responsive === */
+@media (max-width: 480px) {
+  .logo { font-size: 28px; }
+  .password-input-row { flex-wrap: wrap; }
+  #cfg-password { min-width: 100%; }
+}

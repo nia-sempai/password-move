@@ -1,0 +1,8 @@
+build/
+*.elf
+*.o
+# Hex files except pre-compiled firmware
+!public/firmware/*.hex
+.DS_Store
+node_modules/
+dist/

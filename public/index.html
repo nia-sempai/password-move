@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Move — прошивка Arduino Pro Micro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Matrix rain background -->
+  <canvas id="matrix"></canvas>
+
+  <!-- Main content -->
+  <div class="container">
+
+    <!-- Logo -->
+    <header class="header">
+      <h1 class="logo">
+        <span class="logo-p">P</span><span class="logo-a">A</span><span class="logo-s">S</span><span class="logo-s2">S</span><span class="logo-w">W</span><span class="logo-o">O</span><span class="logo-r">R</span><span class="logo-d">D</span>
+        <span class="logo-space"> </span>
+        <span class="logo-m">M</span><span class="logo-o2">O</span><span class="logo-v">V</span><span class="logo-e">E</span>
+      </h1>
+      <p class="subtitle">Прошивка Arduino Pro Micro прямо из браузера</p>
+    </header>
+
+    <!-- Connection panel -->
+    <section class="panel" id="panel-connect">
+      <h2 class="panel-title">Подключение</h2>
+      <div class="panel-body">
+        <div class="status-row">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Не подключено</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-connect" disabled>
+            Подключить устройство
+          </button>
+          <p class="hint" id="hint-connect">
+            Подключите Pro Micro, нажмите <strong>дважды Reset</strong> для входа в bootloader
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Configuration panel -->
+    <section class="panel" id="panel-config">
+      <h2 class="panel-title">Настройки</h2>
+      <div class="panel-body">
+
+        <!-- Password enable -->
+        <label class="config-row">
+          <input type="checkbox" id="cfg-password-enable">
+          <span class="checkmark"></span>
+          <span>Вводить пароль по короткому нажатию кнопки</span>
+        </label>
+
+        <!-- Password input (hidden until checkbox checked) -->
+        <div class="password-section" id="password-section" style="display:none">
+          <div class="password-input-row">
+            <input type="text" id="cfg-password" maxlength="32"
+                   placeholder="Введите пароль" autocomplete="off">
+            <button class="btn btn-small" id="btn-generate">Сгенерировать</button>
+            <button class="btn btn-small btn-ghost" id="btn-toggle-visibility" title="Показать/скрыть пароль">
+              <span id="eye-icon">👁</span>
+            </button>
+          </div>
+          <p class="hint" id="password-strength"></p>
+        </div>
+
+        <!-- Mouse enable -->
+        <label class="config-row">
+          <input type="checkbox" id="cfg-mouse-enable" checked>
+          <span class="checkmark"></span>
+          <span>Включать/выключать перемещение мыши по длинному нажатию кнопки</span>
+        </label>
+
+      </div>
+    </section>
+
+    <!-- Flash panel -->
+    <section class="panel" id="panel-flash">
+      <h2 class="panel-title">Прошивка</h2>
+      <div class="panel-body">
+        <button class="btn btn-primary btn-large" id="btn-flash" disabled>
+          Прошить устройство
+        </button>
+        <div class="progress-container" id="progress-container" style="display:none">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-text" id="progress-text">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Log panel -->
+    <section class="panel" id="panel-log">
+      <h2 class="panel-title">Лог</h2>
+      <div class="log" id="log">
+        <div class="log-entry log-info">Password Move v1.0 готов к работе.</div>
+        <div class="log-entry log-info">Поддерживается только <strong>Google Chrome</strong> (Web Serial API).</div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Pro Micro (ATmega32U4) · Caterina bootloader · STK500v1</p>
+    </footer>
+
+  </div>
+
+  <script src="js/matrix.js"></script>
+  <script src="js/stk500.js"></script>
+  <script src="js/flasher.js"></script>
+  <script src="js/serial-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
